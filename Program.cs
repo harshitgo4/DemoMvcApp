@@ -1,25 +1,27 @@
-﻿var builder = WebApplication.CreateBuilder(args);
+﻿using DemoMvcApp.Controllers;
+using DemoMvcApp.Data;
+using Microsoft.AspNetCore.Connections;
+using Microsoft.EntityFrameworkCore;
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services
 builder.Services.AddOpenApi();
-
+builder.Services.AddControllers();
+builder.Services.AddDbContext<FirstAPI>(options=>
+options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));  
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configure pipeline
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-//app.UseHttpsRedirection();
+app.UseHttpsRedirection();
+app.MapControllers();
 
-
-
-app.MapGet("/", () => "Lets Learn ASP.Net here we go");
-
-
-
+app.MapGet("/", () => "Lets Learn ASP.Net ");
 
 app.Run();
-
